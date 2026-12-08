@@ -1,0 +1,199 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Default-Deny Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Global Hardened Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isStreetwarsAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'iamstreetwars@gmail.com';
+    }
+
+    function isValidProduct(data) {
+      return data.keys().hasAll([
+          'sku', 'name', 'category', 'price', 'defaultSize', 'sizes',
+          'badge', 'badgeVariant', 'frontImg', 'frontAlt',
+          'shortDesc', 'fullDesc', 'fabricSpec', 'riderSpecs',
+          'editionNote', 'sortOrder', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'sku', 'name', 'category', 'price', 'defaultSize', 'sizes',
+          'printOptions', 'badge', 'badgeVariant', 'frontImg', 'frontAlt',
+          'shortDesc', 'fullDesc', 'fabricSpec', 'riderSpecs',
+          'editionNote', 'sortOrder', 'createdAt', 'updatedAt'
+        ])
+        && data.sku is string && data.sku.size() >= 3 && data.sku.size() <= 32 && data.sku.matches('^[A-Z0-9\\-]+$')
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 90
+        && data.category in ['tshirts', 'hoodies', 'trousers', 'custom-printed', 'mugs']
+        && data.price is number && data.price >= 1 && data.price <= 500000
+        && data.defaultSize is string && data.defaultSize.size() >= 1 && data.defaultSize.size() <= 16
+        && data.sizes is list && data.sizes.size() >= 1 && data.sizes.size() <= 8 && data.sizes[0] is string && data.sizes[0].size() >= 1 && data.sizes[0].size() <= 16
+        && (!('printOptions' in data) || (data.printOptions is list && data.printOptions.size() <= 8 && (data.printOptions.size() == 0 || (data.printOptions[0] is string && data.printOptions[0].size() <= 40))))
+        && data.badge is string && data.badge.size() >= 1 && data.badge.size() <= 24
+        && data.badgeVariant in ['neutral', 'accent']
+        && data.frontImg is string && data.frontImg.size() >= 5 && data.frontImg.size() <= 500 && data.frontImg.matches('^(https://|/src/assets/).*$')
+        && data.frontAlt is string && data.frontAlt.size() >= 2 && data.frontAlt.size() <= 200
+        && data.shortDesc is string && data.shortDesc.size() >= 4 && data.shortDesc.size() <= 220
+        && data.fullDesc is string && data.fullDesc.size() >= 4 && data.fullDesc.size() <= 600
+        && data.fabricSpec is string && data.fabricSpec.size() >= 2 && data.fabricSpec.size() <= 120
+        && data.riderSpecs is list && data.riderSpecs.size() >= 1 && data.riderSpecs.size() <= 6 && data.riderSpecs[0] is string && data.riderSpecs[0].size() <= 40
+        && data.editionNote is string && data.editionNote.size() >= 2 && data.editionNote.size() <= 120
+        && data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 10000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCatalogMeta(data) {
+      return data.keys().hasAll(['seeded', 'updatedAt'])
+        && data.keys().hasOnly(['seeded', 'updatedAt'])
+        && data.seeded is bool
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPaymentConfig(data) {
+      return data.keys().hasAll(['upiId', 'payeeName', 'merchantNote', 'updatedAt'])
+        && data.keys().hasOnly(['upiId', 'payeeName', 'merchantNote', 'updatedAt'])
+        && data.upiId is string && data.upiId.size() <= 80
+        && (data.upiId == '' || data.upiId.matches('^[a-zA-Z0-9.\\-_]+@[a-zA-Z0-9]+$'))
+        && data.payeeName is string && data.payeeName.size() >= 2 && data.payeeName.size() <= 60
+        && data.merchantNote is string && data.merchantNote.size() <= 140
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSheetsConfig(data) {
+      return data.keys().hasAll(['spreadsheetId', 'spreadsheetUrl', 'title', 'lastSyncedAt', 'updatedAt'])
+        && data.keys().hasOnly(['spreadsheetId', 'spreadsheetUrl', 'title', 'lastSyncedAt', 'updatedAt'])
+        && data.spreadsheetId is string && data.spreadsheetId.size() >= 10 && data.spreadsheetId.size() <= 120 && data.spreadsheetId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.spreadsheetUrl is string && data.spreadsheetUrl.size() >= 10 && data.spreadsheetUrl.size() <= 300 && data.spreadsheetUrl.matches('^https://docs\\.google\\.com/spreadsheets/.*$')
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 100
+        && data.lastSyncedAt is string && data.lastSyncedAt.size() <= 64
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdBannerConfig(data) {
+      return data.keys().hasAll(['videoUrl', 'title', 'caption', 'updatedAt'])
+        && data.keys().hasOnly(['videoUrl', 'title', 'caption', 'updatedAt'])
+        && data.videoUrl is string && data.videoUrl.size() >= 10 && data.videoUrl.size() <= 800 && data.videoUrl.matches('^https://.*$')
+        && data.title is string && data.title.size() <= 80
+        && data.caption is string && data.caption.size() <= 160
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll([
+          'orderRef', 'customerName', 'phone', 'email', 'addressLine',
+          'city', 'state', 'pincode', 'items', 'subtotal', 'shippingFee',
+          'totalAmount', 'upiIdUsed', 'utrNumber', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'orderRef', 'customerName', 'phone', 'email', 'addressLine',
+          'city', 'state', 'pincode', 'items', 'subtotal', 'shippingFee',
+          'totalAmount', 'upiIdUsed', 'utrNumber', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.orderRef is string && data.orderRef.size() >= 4 && data.orderRef.size() <= 24 && data.orderRef.matches('^[A-Z0-9\\-]+$')
+        && data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 80
+        && data.phone is string && data.phone.size() == 10 && data.phone.matches('^[6-9][0-9]{9}$')
+        && data.email is string && data.email.size() <= 100
+        && data.addressLine is string && data.addressLine.size() >= 5 && data.addressLine.size() <= 180
+        && data.city is string && data.city.size() >= 2 && data.city.size() <= 60
+        && data.state is string && data.state.size() >= 2 && data.state.size() <= 50
+        && data.pincode is string && data.pincode.size() == 6 && data.pincode.matches('^[1-9][0-9]{5}$')
+        && data.items is list && data.items.size() >= 1 && data.items.size() <= 25
+        && data.items[0] is map
+        && data.items[0].name is string && data.items[0].name.size() <= 100
+        && data.items[0].qty is number && data.items[0].qty >= 1 && data.items[0].qty <= 99
+        && data.subtotal is number && data.subtotal >= 1 && data.subtotal <= 1000000
+        && data.shippingFee is number && data.shippingFee >= 0 && data.shippingFee <= 5000
+        && data.totalAmount is number && data.totalAmount >= 1 && data.totalAmount <= 1005000
+        && data.totalAmount == data.subtotal + data.shippingFee
+        && data.upiIdUsed is string && data.upiIdUsed.size() >= 3 && data.upiIdUsed.size() <= 80
+        && data.utrNumber is string && data.utrNumber.size() >= 8 && data.utrNumber.size() <= 28 && data.utrNumber.matches('^[A-Za-z0-9]+$')
+        && data.status in ['pending_verification', 'payment_verified', 'dispatched', 'cancelled']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // 3. Public Storefront Catalog (Admin-Only Writes)
+    match /products/{productId} {
+      allow get: if isValidId(productId);
+      allow list: if true;
+      allow create: if isStreetwarsAdmin()
+        && isValidId(productId)
+        && isValidProduct(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isStreetwarsAdmin()
+        && isValidId(productId)
+        && isValidProduct(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'sku', 'name', 'category', 'price', 'defaultSize', 'sizes',
+          'printOptions', 'badge', 'badgeVariant', 'frontImg', 'frontAlt',
+          'shortDesc', 'fullDesc', 'fabricSpec', 'riderSpecs',
+          'editionNote', 'sortOrder', 'updatedAt'
+        ])
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time;
+      allow delete: if isStreetwarsAdmin() && isValidId(productId);
+    }
+
+    // 4. Catalog Initialization Sentinel (No PII)
+    match /catalogMeta/{metaId} {
+      allow get: if metaId == 'seed';
+      allow create, update: if isStreetwarsAdmin()
+        && metaId == 'seed'
+        && isValidCatalogMeta(incoming())
+        && incoming().updatedAt == request.time;
+      allow delete: if isStreetwarsAdmin() && metaId == 'seed';
+    }
+
+    // 5. Public Payment/Ad Config & Admin-Only Google Sheets Sync Config
+    match /storeConfig/{configId} {
+      allow get: if configId == 'payment' || configId == 'adBanner' || (configId == 'sheets' && isStreetwarsAdmin());
+      allow create, update: if isStreetwarsAdmin()
+        && incoming().updatedAt == request.time
+        && (
+          (configId == 'payment' && isValidPaymentConfig(incoming()))
+          || (configId == 'sheets' && isValidSheetsConfig(incoming()))
+          || (configId == 'adBanner' && isValidAdBannerConfig(incoming()))
+        );
+      allow delete: if isStreetwarsAdmin() && (configId == 'sheets' || configId == 'adBanner');
+    }
+
+    // 6. Customer Orders (PII Isolated Strictly to Verified Admin)
+    match /orders/{orderId} {
+      allow get, list: if isStreetwarsAdmin();
+      allow create: if isValidId(orderId)
+        && isValidOrder(incoming())
+        && incoming().status == 'pending_verification'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isStreetwarsAdmin()
+        && isValidId(orderId)
+        && isValidOrder(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time;
+      allow delete: if isStreetwarsAdmin() && isValidId(orderId);
+    }
+  }
+}

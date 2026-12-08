@@ -1,0 +1,6 @@
+{
+  "name": "STREETWARS — Drop 04 Concrete Armor",
+  "description": "Independent luxury-streetwear flagship storefront for Drop 04: Concrete Armor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

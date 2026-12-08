@@ -1,0 +1,384 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Storefront product listing managed exclusively by the verified admin (iamstreetwars@gmail.com) and publicly browsable by shoppers.",
+      "type": "object",
+      "properties": {
+        "sku": {
+          "type": "string",
+          "description": "Unique product stock keeping unit code.",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Display title of the merchandise listing.",
+          "minLength": 2,
+          "maxLength": 90
+        },
+        "category": {
+          "type": "string",
+          "description": "Allowed STREETWARS storefront category.",
+          "enum": ["tshirts", "hoodies", "trousers", "custom-printed", "mugs"]
+        },
+        "price": {
+          "type": "number",
+          "description": "Price in Indian Rupees (INR)."
+        },
+        "defaultSize": {
+          "type": "string",
+          "description": "Default selected size or capacity.",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "sizes": {
+          "type": "array",
+          "description": "Available sizes or mug capacities."
+        },
+        "printOptions": {
+          "type": "array",
+          "description": "Optional custom print graphic choices for custom-printed listings."
+        },
+        "badge": {
+          "type": "string",
+          "description": "Short tag displayed on the listing thumbnail.",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "badgeVariant": {
+          "type": "string",
+          "description": "Visual style variant for the badge.",
+          "enum": ["neutral", "accent"]
+        },
+        "frontImg": {
+          "type": "string",
+          "description": "Verified HTTPS or bundled asset path for product image.",
+          "minLength": 5,
+          "maxLength": 500,
+          "pattern": "^(https://|/src/assets/)"
+        },
+        "frontAlt": {
+          "type": "string",
+          "description": "Accessible alt text for product image.",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "shortDesc": {
+          "type": "string",
+          "description": "Concise card summary shown on the storefront grid.",
+          "minLength": 4,
+          "maxLength": 220
+        },
+        "fullDesc": {
+          "type": "string",
+          "description": "Extended listing description shown in Quick View.",
+          "minLength": 4,
+          "maxLength": 600
+        },
+        "fabricSpec": {
+          "type": "string",
+          "description": "Material or print finish note.",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "riderSpecs": {
+          "type": "array",
+          "description": "Short feature highlights shown in Quick View."
+        },
+        "editionNote": {
+          "type": "string",
+          "description": "Batch or studio dispatch note.",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Numeric display priority in storefront listings."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "sku",
+        "name",
+        "category",
+        "price",
+        "defaultSize",
+        "sizes",
+        "badge",
+        "badgeVariant",
+        "frontImg",
+        "frontAlt",
+        "shortDesc",
+        "fullDesc",
+        "fabricSpec",
+        "riderSpecs",
+        "editionNote",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CatalogMeta": {
+      "title": "CatalogMeta",
+      "description": "Tracks whether the storefront starter catalog has been synced to Firestore.",
+      "type": "object",
+      "properties": {
+        "seeded": {
+          "type": "boolean",
+          "description": "True once the initial catalog has been imported into Firestore."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of catalog sync."
+        }
+      },
+      "required": ["seeded", "updatedAt"]
+    },
+    "PaymentConfig": {
+      "title": "PaymentConfig",
+      "description": "Public UPI payment configuration managed exclusively by iamstreetwars@gmail.com.",
+      "type": "object",
+      "properties": {
+        "upiId": {
+          "type": "string",
+          "description": "Merchant UPI VPA ID used to receive 0% fee UPI QR payments.",
+          "maxLength": 80
+        },
+        "payeeName": {
+          "type": "string",
+          "description": "Payee display name shown in customer UPI apps.",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "merchantNote": {
+          "type": "string",
+          "description": "Optional note displayed below the UPI QR code at checkout.",
+          "maxLength": 140
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": ["upiId", "payeeName", "merchantNote", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order with Indian shipping address and UPI UTR reference. Strictly readable and manageable only by iamstreetwars@gmail.com.",
+      "type": "object",
+      "properties": {
+        "orderRef": {
+          "type": "string",
+          "description": "Order reference code.",
+          "minLength": 4,
+          "maxLength": 24,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "description": "Recipient full name.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "phone": {
+          "type": "string",
+          "description": "10-digit Indian mobile number.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[6-9][0-9]{9}$"
+        },
+        "email": {
+          "type": "string",
+          "description": "Optional customer email for dispatch updates.",
+          "maxLength": 100
+        },
+        "addressLine": {
+          "type": "string",
+          "description": "House/Flat, Street, Landmark.",
+          "minLength": 5,
+          "maxLength": 180
+        },
+        "city": {
+          "type": "string",
+          "description": "Delivery city or town.",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "state": {
+          "type": "string",
+          "description": "Delivery state or union territory.",
+          "minLength": 2,
+          "maxLength": 50
+        },
+        "pincode": {
+          "type": "string",
+          "description": "6-digit Indian postal PIN code.",
+          "minLength": 6,
+          "maxLength": 6,
+          "pattern": "^[1-9][0-9]{5}$"
+        },
+        "items": {
+          "type": "array",
+          "description": "Ordered product line items."
+        },
+        "subtotal": {
+          "type": "number",
+          "description": "Merchandise subtotal in INR."
+        },
+        "shippingFee": {
+          "type": "number",
+          "description": "Shipping fee in INR (0 over ₹2,999)."
+        },
+        "totalAmount": {
+          "type": "number",
+          "description": "Total payable amount in INR."
+        },
+        "upiIdUsed": {
+          "type": "string",
+          "description": "Merchant UPI ID paid to.",
+          "minLength": 3,
+          "maxLength": 80
+        },
+        "utrNumber": {
+          "type": "string",
+          "description": "UPI transaction UTR / Reference ID entered by customer.",
+          "minLength": 8,
+          "maxLength": 28,
+          "pattern": "^[A-Za-z0-9]+$"
+        },
+        "status": {
+          "type": "string",
+          "description": "Verification and fulfillment state.",
+          "enum": ["pending_verification", "payment_verified", "dispatched", "cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "orderRef",
+        "customerName",
+        "phone",
+        "email",
+        "addressLine",
+        "city",
+        "state",
+        "pincode",
+        "items",
+        "subtotal",
+        "shippingFee",
+        "totalAmount",
+        "upiIdUsed",
+        "utrNumber",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SheetsConfig": {
+      "title": "SheetsConfig",
+      "description": "Tracks the linked Google Sheets spreadsheet in iamstreetwars@gmail.com Google Drive for syncing orders.",
+      "type": "object",
+      "properties": {
+        "spreadsheetId": {
+          "type": "string",
+          "description": "Google Sheets spreadsheet ID.",
+          "minLength": 10,
+          "maxLength": 120
+        },
+        "spreadsheetUrl": {
+          "type": "string",
+          "description": "Direct Google Sheets URL.",
+          "minLength": 10,
+          "maxLength": 300,
+          "pattern": "^https://docs\\.google\\.com/spreadsheets/"
+        },
+        "title": {
+          "type": "string",
+          "description": "Spreadsheet title in Google Drive.",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "lastSyncedAt": {
+          "type": "string",
+          "description": "ISO timestamp of last completed sync.",
+          "maxLength": 64
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of update."
+        }
+      },
+      "required": ["spreadsheetId", "spreadsheetUrl", "title", "lastSyncedAt", "updatedAt"]
+    },
+    "AdBannerConfig": {
+      "title": "AdBannerConfig",
+      "description": "Public 1900x400 campaign ad video configuration managed exclusively by iamstreetwars@gmail.com.",
+      "type": "object",
+      "properties": {
+        "videoUrl": {
+          "type": "string",
+          "description": "Verified HTTPS URL to a looped MP4, WebM, or MOV campaign video clip.",
+          "minLength": 10,
+          "maxLength": 800,
+          "pattern": "^https://.*$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Optional campaign title shown alongside the 1900x400 screen.",
+          "maxLength": 80
+        },
+        "caption": {
+          "type": "string",
+          "description": "Optional sub-caption displayed below the video frame.",
+          "maxLength": 160
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": ["videoUrl", "title", "caption", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable product listings writable only by iamstreetwars@gmail.com."
+    },
+    "/catalogMeta/{metaId}": {
+      "schema": { "$ref": "#/entities/CatalogMeta" },
+      "description": "Catalog initialization state document."
+    },
+    "/storeConfig/{configId}": {
+      "schema": { "$ref": "#/entities/PaymentConfig" },
+      "description": "Storefront configuration (/payment and /adBanner publicly readable; /sheets and all writes strictly restricted to iamstreetwars@gmail.com)."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders containing PII; create allowed for checkout with pending_verification status, reads/updates/deletes strictly restricted to iamstreetwars@gmail.com."
+    }
+  }
+}

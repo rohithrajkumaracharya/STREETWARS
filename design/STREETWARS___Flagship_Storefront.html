@@ -1,0 +1,929 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STREETWARS — Drop 04 // Concrete Armor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f7bc255d27278dcc===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#FF3B00',
+        'on-accent': '#0E0E11',
+        'light-primary': '#B02600',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DD3200',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#AC3417',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FD6F4C',
+        'light-on-secondary-container': '#671200',
+        'light-tertiary': '#005CAF',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#FCF8FC',
+        'light-on-background': '#1B1B1E',
+        'light-surface': '#FCF8FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F2F7',
+        'light-surface-container': '#F0EDF1',
+        'light-surface-container-high': '#EAE7EB',
+        'light-surface-container-highest': '#E4E1E6',
+        'light-on-surface': '#1B1B1E',
+        'light-on-surface-variant': '#5E3F38',
+        'light-outline': '#936F66',
+        'light-outline-variant': '#E8BDB3',
+        'dark-primary': '#FFB4A2',
+        'dark-on-primary': '#621100',
+        'dark-primary-container': '#FF562D',
+        'dark-on-primary-container': '#450900',
+        'dark-secondary': '#FFB4A2',
+        'dark-on-secondary': '#621100',
+        'dark-secondary-container': '#8A1C00',
+        'dark-on-secondary-container': '#FF9B82',
+        'dark-tertiary': '#A8C8FF',
+        'dark-on-tertiary': '#003061',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#131316',
+        'dark-on-background': '#E4E1E6',
+        'dark-surface': '#131316',
+        'dark-surface-container-lowest': '#0E0E11',
+        'dark-surface-container-low': '#1B1B1E',
+        'dark-surface-container': '#1F1F22',
+        'dark-surface-container-high': '#2A2A2D',
+        'dark-surface-container-highest': '#353438',
+        'dark-on-surface': '#E4E1E6',
+        'dark-on-surface-variant': '#E8BDB3',
+        'dark-outline': '#AE887F',
+        'dark-outline-variant': '#5E3F38',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Sofia Sans Extra Condensed"', 'sans-serif'],
+        'headline': ['"Sofia Sans Extra Condensed"', 'sans-serif'],
+        'title': ['"Afacad Flux"', 'sans-serif'],
+        'body': ['"Afacad Flux"', 'sans-serif'],
+        'label': ['"Source Code Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['96px', { lineHeight: '88px', letterSpacing: '-2px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg': ['64px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '450ms',
+        'surface-exit': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400;600&amp;family=Sofia+Sans+Extra+Condensed:wght@700;800&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    @keyframes marquee-scroll {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee-scroll 28s linear infinite;
+      will-change: transform;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+      #preloader { display: none !important; }
+    }
+    dialog::backdrop {
+      background: rgba(14, 14, 17, 0.82);
+      backdrop-filter: blur(8px);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-accent selection:text-on-accent overflow-x-hidden">
+
+  <!-- CINEMATIC OPENING PRELOADER -->
+  <div id="preloader" aria-hidden="true" class="fixed inset-0 z-50 flex flex-col justify-between p-gutter-lg md:p-gutter-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface">
+    <div class="flex items-center justify-between border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-md">
+      <span class="font-label text-label-md uppercase tracking-widest text-light-on-surface-variant dark:text-dark-on-surface-variant">FLAGSHIP // DROP 04</span>
+      <button id="skip-preloader" type="button" class="font-label text-label-md uppercase tracking-widest text-accent hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">Skip Intro</button>
+    </div>
+
+    <div class="flex flex-col items-center justify-center text-center gap-gutter-md overflow-hidden">
+      <div class="overflow-hidden">
+        <p id="preloader-wordmark" class="font-display text-display-xl-mobile md:text-display-xl uppercase tracking-tighter text-light-on-surface dark:text-dark-on-surface translate-y-full">
+          STREETWARS
+        </p>
+      </div>
+      <div class="w-48 h-px bg-light-outline-variant dark:bg-dark-outline-variant overflow-hidden">
+        <div id="preloader-bar" class="h-full w-full bg-accent -translate-x-full"></div>
+      </div>
+      <span id="preloader-percent" class="font-label text-label-lg tabular-nums text-accent">000%</span>
+    </div>
+
+    <div class="flex items-center justify-between border-t border-light-outline-variant dark:border-dark-outline-variant pt-gutter-md">
+      <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">CONCRETE ARMOR ARCHIVE</span>
+      <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">35.6762° N, 139.6503° E</span>
+    </div>
+  </div>
+
+  <!-- STICKY TOP NAVIGATION -->
+  <header class="sticky top-0 z-40 w-full bg-light-surface-container-lowest/85 dark:bg-dark-surface-container-lowest/85 backdrop-blur-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+    <div class="max-w-[1440px] mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <!-- Mobile Menu Trigger & Brand -->
+      <div class="flex items-center gap-gutter-md">
+        <button id="open-mobile-nav" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-none border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:border-accent hover:text-accent transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md">menu</span>
+        </button>
+
+        <a href="#top" class="flex items-center gap-gutter-sm group">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md uppercase tracking-tight text-light-on-surface dark:text-dark-on-surface group-hover:text-accent transition-colors duration-state-change">STREETWARS</span>
+          <span data-design-text-token="label-sm" class="hidden sm:inline font-label text-label-sm uppercase text-accent">DROP 04</span>
+        </a>
+      </div>
+
+      <!-- Desktop Links -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="#archival-index" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface dark:text-dark-on-surface hover:text-accent transition-colors duration-state-change">Archive</a>
+        <a href="#lookbook" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface dark:text-dark-on-surface hover:text-accent transition-colors duration-state-change">Lookbook</a>
+        <a href="#manifesto" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface dark:text-dark-on-surface hover:text-accent transition-colors duration-state-change">Manifesto</a>
+        <a href="#newsletter" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface dark:text-dark-on-surface hover:text-accent transition-colors duration-state-change">Access</a>
+      </nav>
+
+      <!-- Bag Trigger -->
+      <div class="flex items-center gap-gutter-sm">
+        <button id="open-cart-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="magnetic-btn inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-none bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md uppercase tracking-widest transition-colors duration-state-change hover:bg-accent hover:text-on-accent hover:border-accent">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+          <span data-design-text-token="label-md">Bag (<span id="nav-cart-count" class="tabular-nums">2</span>)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="w-full">
+
+    <!-- FULL-BLEED EDITORIAL HERO SECTION -->
+    <section class="relative w-full min-h-[640px] lg:min-h-[780px] flex items-end overflow-hidden bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBesa00_9sLeEdtrK-1-1RZCMJrJmO4Svfd0J83qFDPl-MfuXwL8MvqHuDDcWRP6YcV9TTdywTjgbZ9wOUsx-2e1yLslnlqjSi4Y7vATUykNjpFEAANFkAEzxZ0mDjbIoYS5u7e9Ov02k5h1BKxrfcXsjL0pfGztvt_rlFPnSo_kIC7vhfEVVMQ2c45UqqpdWVD5BA2jyIS66Q14uGaHM_sXO_XaKJztkQ5hCaN07swwmMZ-OO_Op0" alt="STREETWARS Drop 04 Concrete Armor editorial model in obsidian technical shell jacket" class="hero-bg-img absolute inset-0 w-full h-full object-cover object-center scale-105" data-stitch-original-src="f3eb05605c1e8cde===../../images/hero_editorial.jpg">
+      <!-- Architectural Gradient Scrim for Guaranteed Contrast -->
+      <div class="absolute inset-0 bg-gradient-to-t from-dark-surface-container-lowest via-dark-surface-container-lowest/70 to-dark-surface-container-lowest/25"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-dark-surface-container-lowest/90 via-dark-surface-container-lowest/45 to-transparent"></div>
+
+      <div class="relative z-10 max-w-[1440px] w-full mx-auto px-gutter-md md:px-gutter-lg py-section-sm md:py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
+        <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+          <div class="hero-reveal flex items-center gap-gutter-sm">
+            <span class="inline-block w-2 h-2 bg-accent"></span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase tracking-widest text-accent">DROP 04 // LIMITED ARCHIVAL RUN</span>
+          </div>
+
+          <h1 data-design-text-token="display-xl" class="hero-reveal font-display text-display-xl-mobile md:text-display-xl uppercase text-light-on-surface dark:text-dark-on-surface text-balance">
+            CONCRETE ARMOR
+          </h1>
+
+          <p data-design-text-token="body-lg" class="hero-reveal font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">
+            Architectural silhouettes forged in 520GSM heavyweight French terry, three-layer storm nylon, and matte obsidian hardware. Strictly 250 numbered units per garment.
+          </p>
+
+          <div class="hero-reveal flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+            <a href="#archival-index" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="magnetic-btn inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-none bg-accent text-on-accent font-label text-label-lg uppercase tracking-widest transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+              <span data-design-text-token="label-lg">Shop the Drop</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+            </a>
+
+            <a href="#lookbook" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="magnetic-btn inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-none border border-light-outline-variant dark:border-dark-outline-variant bg-dark-surface-container-lowest/75 backdrop-blur-md text-light-on-surface dark:text-dark-on-surface font-label text-label-lg uppercase tracking-widest transition-colors duration-state-change hover:border-accent hover:text-accent">
+              <span data-design-text-token="label-lg">View Lookbook</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 hidden lg:flex flex-col items-end text-right gap-gutter-xs hero-reveal">
+          <span class="font-label text-label-md uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">SEASONAL INDEX</span>
+          <span class="font-headline text-headline-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">AW26 // 004</span>
+          <span class="font-label text-label-sm uppercase text-accent">DISPATCHING WORLDWIDE</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE ANNOUNCEMENT TICKER -->
+    <div class="w-full bg-accent text-on-accent border-b border-light-outline-variant dark:border-dark-outline-variant overflow-hidden py-gutter-sm">
+      <div class="marquee-track flex items-center gap-gutter-xl">
+        <span class="font-label text-label-lg uppercase tracking-widest whitespace-nowrap">DROP 04 // CONCRETE ARMOR NOW LIVE</span>
+        <span class="font-label text-label-lg uppercase tracking-widest whitespace-nowrap">•</span>
+        <span class="font-label text-label-lg uppercase tracking-widest whitespace-nowrap">250 NUMBERED UNITS PER SILHOUETTE</span>
+        <span class="font-label text-label-lg uppercase tracking-widest whitespace-nowrap">•</span>
+        <span class="font-label text-label-lg uppercase tracking-widest whitespace-nowrap">COMPLIMENTARY EXPRESS DISPATCH OVER $300</span>
+        <span class="font-label text-label-lg uppercase tracking-widest whitespace-nowrap">•</span>
+        <span class="font-label text-label-lg uppercase tracking-widest whitespace-nowrap">NO RESTOCKS // ARCHIVE PERMANENT</span>
+        <span class="font-label text-label-lg uppercase tracking-widest whitespace-nowrap">•</span>
+        <!-- Duplicate for seamless loop -->
+        <span class="font-label text-label-lg uppercase tracking-widest whitespace-nowrap">DROP 04 // CONCRETE ARMOR NOW LIVE</span>
+        <span class="font-label text-label-lg uppercase tracking-widest whitespace-nowrap">•</span>
+        <span class="font-label text-label-lg uppercase tracking-widest whitespace-nowrap">250 NUMBERED UNITS PER SILHOUETTE</span>
+        <span class="font-label text-label-lg uppercase tracking-widest whitespace-nowrap">•</span>
+        <span class="font-label text-label-lg uppercase tracking-widest whitespace-nowrap">COMPLIMENTARY EXPRESS DISPATCH OVER $300</span>
+        <span class="font-label text-label-lg uppercase tracking-widest whitespace-nowrap">•</span>
+        <span class="font-label text-label-lg uppercase tracking-widest whitespace-nowrap">NO RESTOCKS // ARCHIVE PERMANENT</span>
+        <span class="font-label text-label-lg uppercase tracking-widest whitespace-nowrap">•</span>
+      </div>
+    </div>
+
+    <!-- ARCHIVAL INDEX PRODUCT GRID -->
+    <section id="archival-index" class="max-w-[1440px] mx-auto px-gutter-md md:px-gutter-lg py-section-sm md:py-section-lg">
+      <!-- Section Header + Category Filters -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-lg mb-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-widest text-accent">01 // ARCHIVAL INDEX</span>
+          <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg uppercase text-light-on-surface dark:text-dark-on-surface">
+            DROP 04 GARMENTS
+          </h2>
+        </div>
+
+        <div role="tablist" aria-label="Filter garments by category" class="flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" data-filter="all" class="filter-tab px-gutter-md py-gutter-sm border border-accent bg-accent text-on-accent font-label text-label-md uppercase tracking-wider transition-colors duration-state-change">
+            All (4)
+          </button>
+          <button type="button" data-filter="outerwear" class="filter-tab px-gutter-md py-gutter-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-md uppercase tracking-wider hover:border-accent transition-colors duration-state-change">
+            Outerwear
+          </button>
+          <button type="button" data-filter="fleece" class="filter-tab px-gutter-md py-gutter-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-md uppercase tracking-wider hover:border-accent transition-colors duration-state-change">
+            Fleece &amp; Tees
+          </button>
+          <button type="button" data-filter="bottoms" class="filter-tab px-gutter-md py-gutter-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-md uppercase tracking-wider hover:border-accent transition-colors duration-state-change">
+            Bottoms
+          </button>
+        </div>
+      </div>
+
+      <!-- 4-Column Product Grid -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+
+        <!-- PRODUCT 1: HEAVYWEIGHT BOXY HOODIE -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="fleece" data-product-id="sw-hoodie" class="product-card group bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-none flex flex-col justify-between overflow-hidden transition-colors duration-state-change hover:border-accent">
+          <div>
+            <!-- Interactive Image-Swap Container -->
+            <div class="relative aspect-[3/4] bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAW-mAnfAxhLm13GalG4KEhRwU5kzrL5x8ChVDf4APDycxKm84brp6MKnOXd4pEKGzwhP5aA2gEAuHXYEQSZSJ084jncDwSKK3gKdi1o7LONF8z4NVmwyWpCWU_b1HZzUWPke8ck6arYRYQVP61aJaBMFUQecDj43BtvVXOvUHLupa5AiOiaTJkKIAea4w4uoSlWlMGAfJKBgOptoia-_RTu4YBIQlYjlUAw5nrpEPkninStYxC94oH3ELd" alt="Heavyweight Boxy Obsidian Hoodie front view" class="w-full h-full object-cover transition-opacity duration-surface-enter group-hover:opacity-0" data-stitch-original-src="c17a5fd97ac6d3d8===../../images/prod_hoodie_front.jpg">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2gH_GIucj-ua7FL3e63r-rgx33E6jZE3TTAlOFgPZtmhyVYbkvequuEkqQqXOm0puuxwaueRH55wSvoZflwkPcFkhdZZElHvNcAq7YqyVTvjqRWJtzParI2a1byZgJPz7snSPfumtKjPJ_L3_Ng6Cc2WnaL9ymxP0tQE0uVigDQ39zk8Y7sR4X9-AzWIEwl8l6VjAt9SaCbHBNhbpuCrMvb7LkaJVj1XtHBhyhklf1WnoBglgQZpV_-XCJw" alt="Heavyweight Boxy Obsidian Hoodie rear seam detail" class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-surface-enter group-hover:opacity-100" data-stitch-original-src="3ae4f44d5cfbbef4===../../images/prod_hoodie_detail.jpg">
+              <span class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-gutter-xs bg-dark-surface-container-lowest/85 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm uppercase text-light-on-surface dark:text-dark-on-surface">
+                520GSM
+              </span>
+              <button type="button" data-quick-view="sw-hoodie" class="absolute top-gutter-sm right-gutter-sm px-gutter-sm py-gutter-xs bg-dark-surface-container-lowest/85 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm uppercase text-light-on-surface dark:text-dark-on-surface opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-state-change hover:border-accent hover:text-accent">
+                Quick View
+              </button>
+            </div>
+
+            <header class="p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">SW-04-001</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums text-accent">$240</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Obsidian Boxy Hoodie</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Enzyme-washed French terry with dropped architectural shoulders.</p>
+            </header>
+          </div>
+
+          <footer class="p-gutter-md pt-0 flex items-center gap-gutter-sm">
+            <button type="button" data-quick-add="sw-hoodie" class="flex-1 py-gutter-sm px-gutter-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md uppercase tracking-wider rounded-none transition-colors duration-state-change hover:bg-accent hover:text-on-accent hover:border-accent">
+              <span data-design-text-token="label-md">Quick Add — M</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- PRODUCT 2: CROPPED UTILITARIAN BOMBER -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="outerwear" data-product-id="sw-jacket" class="product-card group bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-none flex flex-col justify-between overflow-hidden transition-colors duration-state-change hover:border-accent">
+          <div>
+            <div class="relative aspect-[3/4] bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBScdLOqvZfb9vjnB4w_cjYx7jpfillsz6TYl-qg70UJgnSwH7XeKKMtJaHoVen5EYmqtTsFJv0Zm7Kn3XU-PBdJSDXjg-tLqHsRhX3ZxmejufR79gO2Sy_WHZnQFjV2BA3WkyBocbcv-_R-qOWOo3dfZ4j7l9_VjbcTXAjFW0h0ps6RoVxJbr9UYQgNbtZxHHoBywny6AH2ApChsKKGRs3nsEDlqPQ7_kXGYQDfAuxKQm7wCMjiEQZu3eL" alt="Cropped Utilitarian Bomber Jacket front view" class="w-full h-full object-cover transition-opacity duration-surface-enter group-hover:opacity-0" data-stitch-original-src="dc27dbd85b14df93===../../images/prod_jacket_front.jpg">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDJbtKn6ViMjeP5cfBrmsS6F3i09bnUiyCbfsqt8uvZw7OsfpoMVQNTwLREaPLrY8Oxa-HK9KVuGA1hhxuG66UUAoxV4kIbaeTjsFcMeQ5YY1nwSSjuXTJISoNPJqxHKaB4XoAAescH-XZJedMcl3I5bfYROWEE90mEm8V62CpCuhOZbKyO0isWVsYzvfxvkhFBy_ng3UzheawOJ0_y-344s_77tmiTNLBtATJm4HqhuCwnpx1yAjwzjdD-" alt="Cropped Utilitarian Bomber Jacket editorial fit" class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-surface-enter group-hover:opacity-100" data-stitch-original-src="1d09aa0fe6e23925===../../images/prod_jacket_detail.jpg">
+              <span class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-gutter-xs bg-accent text-on-accent font-label text-label-sm uppercase">
+                LOW STOCK
+              </span>
+              <button type="button" data-quick-view="sw-jacket" class="absolute top-gutter-sm right-gutter-sm px-gutter-sm py-gutter-xs bg-dark-surface-container-lowest/85 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm uppercase text-light-on-surface dark:text-dark-on-surface opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-state-change hover:border-accent hover:text-accent">
+                Quick View
+              </button>
+            </div>
+
+            <header class="p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">SW-04-002</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums text-accent">$480</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Tactical Shell Bomber</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Ballistic matte nylon with vermilion storm-zip pull and cropped hem.</p>
+            </header>
+          </div>
+
+          <footer class="p-gutter-md pt-0 flex items-center gap-gutter-sm">
+            <button type="button" data-quick-add="sw-jacket" class="flex-1 py-gutter-sm px-gutter-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md uppercase tracking-wider rounded-none transition-colors duration-state-change hover:bg-accent hover:text-on-accent hover:border-accent">
+              <span data-design-text-token="label-md">Quick Add — L</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- PRODUCT 3: ARTICULATED CARGO PANTS -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="bottoms" data-product-id="sw-cargo" class="product-card group bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-none flex flex-col justify-between overflow-hidden transition-colors duration-state-change hover:border-accent">
+          <div>
+            <div class="relative aspect-[3/4] bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDWroyS39Z-mHKl8Qx8xvdHcjAiOJ8kSbRP4YjiEc0aC1RPCy_yW28csTByWpwXEUEIs5G8bhGGlTDNGgTELCYjzxqfg1LFHyuONGOi70RQHGTQA9DM0pNrLdYUBpNd0sBHPgYbDYMbjhxjMbV0JEcf-9k5iRB1gKoGq04wCgM_LjV7cZuU5c8OYn0Xmef2rOcDsf-cxHj-YjThToRPKhbIurBkkB1UUKxa9Cp-11eFbbIcEHhK0zfP9xg" alt="Articulated Tech Cargo Trousers front view" class="w-full h-full object-cover transition-opacity duration-surface-enter group-hover:opacity-0" data-stitch-original-src="d86ac45b58eb7306===../../images/prod_cargo_front.jpg">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCJC1Rpft8kgRBxulsDqZLPKTkNTUgRop41Fu-JNhHUxk4EVO8F8JUQe3bZuPe_G42Zgc_dkV9LPzhstF1GlEhWbTGI0Ks6S3qeIkl6bjFNFu2quNlfhZakWe_A5i2BiZ7rCg4t9y9SGgCQOpnUcTFF2E8zB5P6eHwbUHbv4-RPFSc0ym5VyAIrIsOkPoeXkVz7H3okCFvGPt9XnDnnI_w-acg2raoAGqC1dxOnirPyLLywiB30kQktn3C5" alt="Articulated Tech Cargo Trousers street styling" class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-surface-enter group-hover:opacity-100" data-stitch-original-src="05cc3a1c9f810249===../../images/prod_cargo_detail.jpg">
+              <span class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-gutter-xs bg-dark-surface-container-lowest/85 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm uppercase text-light-on-surface dark:text-dark-on-surface">
+                RIPSTOP
+              </span>
+              <button type="button" data-quick-view="sw-cargo" class="absolute top-gutter-sm right-gutter-sm px-gutter-sm py-gutter-xs bg-dark-surface-container-lowest/85 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm uppercase text-light-on-surface dark:text-dark-on-surface opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-state-change hover:border-accent hover:text-accent">
+                Quick View
+              </button>
+            </div>
+
+            <header class="p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">SW-04-003</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums text-accent">$310</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Articulated Tech Cargo</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Six-pocket pleated knee construction with concealed ankle toggles.</p>
+            </header>
+          </div>
+
+          <footer class="p-gutter-md pt-0 flex items-center gap-gutter-sm">
+            <button type="button" data-quick-add="sw-cargo" class="flex-1 py-gutter-sm px-gutter-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md uppercase tracking-wider rounded-none transition-colors duration-state-change hover:bg-accent hover:text-on-accent hover:border-accent">
+              <span data-design-text-token="label-md">Quick Add — 32</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- PRODUCT 4: WASHED CHARCOAL ARCHIVE TEE -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="fleece" data-product-id="sw-tee" class="product-card group bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-none flex flex-col justify-between overflow-hidden transition-colors duration-state-change hover:border-accent">
+          <div>
+            <div class="relative aspect-[3/4] bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBTJxHF3tmYS_QbM4sfEIzUUTDQi4Noum2zjVt6OU9LAIK8V5NXuaU_o_pLa4C6AmsZ7g17jiW_zgRd6G7nScL2uisZGFs0Ud6srv3x3dCCcn6GiR7RxCbqEKBIv_UH31yL0r1zMgsh5xf-JDOcYa5kR25iWQzFG7B8kndfjXTSrHMHl46D_3g-UzIl4HwESvClNGR2tQHQVtsTC9W_tpXLXd0Mzbg9VoBfL9a7Y602wHXyVXjow-M" alt="Washed Charcoal Archive Tee front view" class="w-full h-full object-cover transition-opacity duration-surface-enter group-hover:opacity-0" data-stitch-original-src="4d519b258d403717===../../images/prod_tee_front.jpg">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAiFIncoIH3YwJZNNHCcLKkwBxwAZEVMAIhb6HhKYYjZFLIWwIUui42ryWrSrHAmjh_vDtQwUKeNiGhRUinyP2XK7z02HXckPwYF4k2QldYJtxD1OgTqsiumZh7BqFOW4V78tHEMxBs_Ua4HnpaTolV9wTucVh3GPFoTeJY-dOUihdAjwIT2Wj9Y-Cbkv3MnFVJ4oLbXh_mHufFWnX_tjO0l7NAX-yPHqUzkW6ra7nqX_XxcmFGDp26cA" alt="Washed Charcoal Archive Tee on-body fit" class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-surface-enter group-hover:opacity-100" data-stitch-original-src="cf29a3f2d084a0de===../../images/prod_tee_detail.jpg">
+              <span class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-gutter-xs bg-dark-surface-container-lowest/85 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm uppercase text-light-on-surface dark:text-dark-on-surface">
+                310GSM
+              </span>
+              <button type="button" data-quick-view="sw-tee" class="absolute top-gutter-sm right-gutter-sm px-gutter-sm py-gutter-xs bg-dark-surface-container-lowest/85 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm uppercase text-light-on-surface dark:text-dark-on-surface opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-state-change hover:border-accent hover:text-accent">
+                Quick View
+              </button>
+            </div>
+
+            <header class="p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">SW-04-004</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums text-accent">$115</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Washed Concrete Tee</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Heavyweight combed jersey with high-density archival back print.</p>
+            </header>
+          </div>
+
+          <footer class="p-gutter-md pt-0 flex items-center gap-gutter-sm">
+            <button type="button" data-quick-add="sw-tee" class="flex-1 py-gutter-sm px-gutter-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md uppercase tracking-wider rounded-none transition-colors duration-state-change hover:bg-accent hover:text-on-accent hover:border-accent">
+              <span data-design-text-token="label-md">Quick Add — M</span>
+            </button>
+          </footer>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ASYMMETRICAL EDITORIAL LOOKBOOK (SQUARESPACE MOTION NARRATIVE) -->
+    <section id="lookbook" class="w-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-y border-light-outline-variant dark:border-dark-outline-variant py-section-sm md:py-section-lg overflow-hidden">
+      <div class="max-w-[1440px] mx-auto px-gutter-md md:px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+        <!-- Left Tall Parallax Frame -->
+        <div class="lg:col-span-5">
+          <div class="relative aspect-[3/4] overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrArBAtdDdjdlhplTUxLMrFbTT7hwMCcr7Dwdo2dDZPTXz6lrKAot0BKCSfPSMg6s1F6TUU70b56t2EfwOspfiU4miFM-HUSLXFIje5RBTBu7phdV6na4QsdqWTSdkHavwJh4Y0LTbmmSEzef4TmD08WfgimuwzgiQmAHVpbbwa00gw0sZM-DT8vQHdQlCMK2OWiII1hPrMZJQvfJsmn1W_Yg4o28FVylsctm08EpfuHpjhRbN5pIUWExMc" alt="STREETWARS Drop 04 nocturnal alleyway lookbook portrait" class="parallax-img w-full h-[115%] -top-[7%] relative object-cover" data-stitch-original-src="1b3f452eea95306c===../../images/lookbook_split_1.jpg">
+            <div class="absolute bottom-gutter-md left-gutter-md right-gutter-md p-gutter-md bg-dark-surface-container-lowest/85 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+              <span class="font-label text-label-sm uppercase text-light-on-surface dark:text-dark-on-surface">LOOK 01 // SHIBUYA UNDERPASS</span>
+              <span class="font-label text-label-sm tabular-nums text-accent">01 / 04</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Asymmetrical Narrative + Wide Frame -->
+        <div id="manifesto" class="lg:col-span-7 flex flex-col gap-gutter-xl">
+          <div class="scroll-reveal flex flex-col gap-gutter-md max-w-prose">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-widest text-accent">02 // MOTION NARRATIVE</span>
+            <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg uppercase text-light-on-surface dark:text-dark-on-surface text-balance">
+              BUILT FOR THE CONCRETE PERIMETER
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+              STREETWARS rejects seasonal disposability. Each silhouette in Drop 04 is engineered around brutalist proportion—exaggerated shoulders, articulated knee darts, and weather-sealed matte membranes tested in nocturnal transit.
+            </p>
+          </div>
+
+          <div class="relative aspect-[4/3] overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBsRmX1yTHp_NesH6PZlTauQhzkSkspBAp0THWfRoCzp2hH5UNI2NSQ_UW4xzhsY3kdRwJHKg0Ywk5LVR4zCYuJW84SB6hg9ympwrSu1_7fhe5xKSSDKxo_8IfWhJY_XzlWnbVKqUfjet7htnXfuccgzfPtnDXEiqUCXGQN4j8DB9WqRp7SLHPtQ5himTyuE93GOcujigAB_x_CVMcgrjBl9JOrgsqpUfX7z2yY_H1tsmauEYLsdI0S1w" alt="STREETWARS Drop 04 brutalist plaza trench coat lookbook" class="parallax-img w-full h-[115%] -top-[7%] relative object-cover" data-stitch-original-src="230766673c04c95b===../../images/lookbook_split_2.jpg">
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SLEEK DARK-MODE FOOTER WITH NEWSLETTER -->
+  <footer id="newsletter" class="w-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest pt-section-sm md:pt-section-lg pb-gutter-xl">
+    <div class="max-w-[1440px] mx-auto px-gutter-md md:px-gutter-lg">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl pb-section-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
+
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <span class="font-display text-display-lg-mobile md:text-display-lg uppercase text-light-on-surface dark:text-dark-on-surface">STREETWARS</span>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-md text-pretty">
+            Independent luxury-streetwear label operating between Tokyo and New York. Numbered archival releases only.
+          </p>
+        </div>
+
+        <div class="lg:col-span-3 grid grid-cols-2 gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md uppercase text-accent">INDEX</span>
+            <a href="#archival-index" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Drop 04</a>
+            <a href="#lookbook" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Lookbook</a>
+            <a href="#manifesto" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Manifesto</a>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md uppercase text-accent">CLIENT</span>
+            <a href="#archival-index" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Sizing Spec</a>
+            <a href="#archival-index" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Shipping</a>
+            <a href="#archival-index" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Returns</a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-md uppercase text-accent">PRIVATE DROP ACCESS</span>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Receive encrypted early-access passwords 24 hours before public release.</p>
+          <form id="newsletter-form" class="flex flex-col sm:flex-row gap-gutter-sm pt-gutter-xs">
+            <label for="newsletter-email" class="sr-only">Email address</label>
+            <input id="newsletter-email" type="email" required placeholder="ENTER EMAIL" class="flex-1 px-gutter-md py-gutter-sm rounded-none bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-accent focus:ring-0">
+            <button type="submit" class="px-gutter-lg py-gutter-sm rounded-none bg-accent text-on-accent font-label text-label-md uppercase tracking-widest hover:opacity-90 transition-opacity">
+              Join
+            </button>
+          </form>
+          <p id="newsletter-feedback" class="hidden font-label text-label-sm uppercase text-accent pt-gutter-xs">ACCESS GRANTED // PASSWORD DISPATCHED</p>
+        </div>
+
+      </div>
+
+      <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+        <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">© 2026 STREETWARS ARCHIVE. ALL RIGHTS RESERVED.</span>
+        <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">OBS-04 // ARCHITECTURAL EDITION</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SLIDE-OUT CART DRAWER -->
+  <dialog id="cart-drawer" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="modal-drawer-01-title" class="m-0 ml-auto h-full max-h-screen w-full max-w-md bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-lowest/95 backdrop-blur-md text-light-on-surface dark:text-dark-on-surface border-l border-light-outline-variant dark:border-dark-outline-variant p-0">
+    <div class="h-full flex flex-col justify-between p-gutter-lg">
+      <header class="flex items-center justify-between pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex items-baseline gap-gutter-sm">
+          <h2 id="modal-drawer-01-title" data-design-text-token="title-lg" class="font-title text-title-lg uppercase">Acquisition Bag</h2>
+          <span id="drawer-count-label" class="font-label text-label-sm tabular-nums text-accent">(2)</span>
+        </div>
+        <button id="close-cart-btn" type="button" aria-label="Close bag drawer" class="w-9 h-9 inline-flex items-center justify-center border border-light-outline-variant dark:border-dark-outline-variant hover:border-accent hover:text-accent">
+          <span class="material-symbols-outlined text-title-md">close</span>
+        </button>
+      </header>
+
+      <div id="cart-items-container" class="flex-1 overflow-y-auto py-gutter-lg flex flex-col gap-gutter-md">
+        <!-- Populated by JS -->
+      </div>
+
+      <footer class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-md uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Subtotal</span>
+          <span id="cart-subtotal" class="font-label text-label-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">$720</span>
+        </div>
+        <button id="checkout-btn" type="button" class="w-full py-gutter-md bg-accent text-on-accent font-label text-label-lg uppercase tracking-widest hover:opacity-90 transition-opacity">
+          Proceed to Checkout
+        </button>
+        <p id="checkout-msg" class="hidden font-label text-label-sm uppercase text-accent text-center">ORDER RESERVED // REDIRECTING TO ENCRYPTED GATEWAY</p>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- MOBILE NAVIGATION DRAWER -->
+  <dialog id="mobile-nav-drawer" data-component-id="drawer-left" data-component-type="drawer" data-component-variant="left" aria-labelledby="drawer-left-01-title" class="m-0 h-full max-h-screen w-full max-w-xs bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-lowest/95 backdrop-blur-md text-light-on-surface dark:text-dark-on-surface border-r border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg">
+    <header class="flex items-center justify-between pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <h2 id="drawer-left-01-title" data-design-text-token="label-lg" class="font-label text-label-lg uppercase tracking-widest text-accent">STREETWARS</h2>
+      <button id="close-mobile-nav" type="button" aria-label="Close navigation" class="w-9 h-9 inline-flex items-center justify-center border border-light-outline-variant dark:border-dark-outline-variant hover:border-accent hover:text-accent">
+        <span class="material-symbols-outlined text-title-md">close</span>
+      </button>
+    </header>
+    <nav class="py-gutter-xl flex flex-col gap-gutter-lg">
+      <a href="#archival-index" class="mobile-nav-link font-display text-headline-lg uppercase hover:text-accent">Archive Index</a>
+      <a href="#lookbook" class="mobile-nav-link font-display text-headline-lg uppercase hover:text-accent">Lookbook</a>
+      <a href="#manifesto" class="mobile-nav-link font-display text-headline-lg uppercase hover:text-accent">Manifesto</a>
+      <a href="#newsletter" class="mobile-nav-link font-display text-headline-lg uppercase hover:text-accent">Private Access</a>
+    </nav>
+  </dialog>
+
+  <!-- PRODUCT QUICK-VIEW MODAL -->
+  <dialog id="quick-view-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="modal-standard-01-title" aria-describedby="modal-standard-01-desc modal-standard-01-body" class="w-full max-w-2xl bg-light-surface-container/95 dark:bg-dark-surface-container/95 backdrop-blur-md text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-none p-gutter-lg">
+    <header class="flex items-start justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div>
+        <h2 id="modal-standard-01-title" data-design-text-token="title-lg" class="font-title text-title-lg">Garment Title</h2>
+        <p id="modal-standard-01-desc" data-design-text-token="label-md" class="font-label text-label-md text-accent">SW-04-001</p>
+      </div>
+      <button id="close-quick-view" type="button" aria-label="Close quick view" class="w-9 h-9 inline-flex items-center justify-center border border-light-outline-variant dark:border-dark-outline-variant hover:border-accent hover:text-accent">
+        <span class="material-symbols-outlined text-title-md">close</span>
+      </button>
+    </header>
+
+    <div id="modal-standard-01-body" class="py-gutter-lg grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-start">
+      <div class="aspect-[3/4] bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden">
+        <img id="qv-image" src="https://lh3.googleusercontent.com/aida/ALJJyrAW-mAnfAxhLm13GalG4KEhRwU5kzrL5x8ChVDf4APDycxKm84brp6MKnOXd4pEKGzwhP5aA2gEAuHXYEQSZSJ084jncDwSKK3gKdi1o7LONF8z4NVmwyWpCWU_b1HZzUWPke8ck6arYRYQVP61aJaBMFUQecDj43BtvVXOvUHLupa5AiOiaTJkKIAea4w4uoSlWlMGAfJKBgOptoia-_RTu4YBIQlYjlUAw5nrpEPkninStYxC94oH3ELd" alt="Product preview" class="w-full h-full object-cover" data-stitch-original-src="c17a5fd97ac6d3d8===../../images/prod_hoodie_front.jpg">
+      </div>
+      <div class="flex flex-col gap-gutter-md">
+        <span id="qv-price" class="font-label text-label-lg tabular-nums text-accent">$240</span>
+        <p id="qv-description" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"></p>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Select Size</span>
+          <div id="qv-sizes" class="flex flex-wrap gap-gutter-sm">
+            <button type="button" data-size="S" class="qv-size-btn px-gutter-md py-gutter-xs border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md">S</button>
+            <button type="button" data-size="M" class="qv-size-btn px-gutter-md py-gutter-xs border border-accent bg-accent text-on-accent font-label text-label-md">M</button>
+            <button type="button" data-size="L" class="qv-size-btn px-gutter-md py-gutter-xs border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md">L</button>
+            <button type="button" data-size="XL" class="qv-size-btn px-gutter-md py-gutter-xs border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md">XL</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+      <button id="qv-cancel-btn" type="button" class="px-gutter-md py-gutter-sm border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md uppercase">
+        <span data-design-text-token="label-md">Close</span>
+      </button>
+      <button id="qv-add-btn" type="button" class="px-gutter-lg py-gutter-sm bg-accent text-on-accent font-label text-label-md uppercase tracking-widest">
+        <span data-design-text-token="label-md">Acquire Garment</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- GSAP + ScrollTrigger CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script data-stitch-original-script="c17a5fd97ac6d3d8===../../images/prod_hoodie_front.jpg|||dc27dbd85b14df93===../../images/prod_jacket_front.jpg|||d86ac45b58eb7306===../../images/prod_cargo_front.jpg|||4d519b258d403717===../../images/prod_tee_front.jpg">
+    (function () {
+      const PRODUCTS = {
+        'sw-hoodie': {
+          id: 'sw-hoodie',
+          sku: 'SW-04-001',
+          name: 'Obsidian Boxy Hoodie',
+          price: 240,
+          size: 'M',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrAW-mAnfAxhLm13GalG4KEhRwU5kzrL5x8ChVDf4APDycxKm84brp6MKnOXd4pEKGzwhP5aA2gEAuHXYEQSZSJ084jncDwSKK3gKdi1o7LONF8z4NVmwyWpCWU_b1HZzUWPke8ck6arYRYQVP61aJaBMFUQecDj43BtvVXOvUHLupa5AiOiaTJkKIAea4w4uoSlWlMGAfJKBgOptoia-_RTu4YBIQlYjlUAw5nrpEPkninStYxC94oH3ELd',
+          desc: '520GSM enzyme-washed French terry with dropped architectural shoulders, double-layered hood, and tonal chest embroidery.'
+        },
+        'sw-jacket': {
+          id: 'sw-jacket',
+          sku: 'SW-04-002',
+          name: 'Tactical Shell Bomber',
+          price: 480,
+          size: 'L',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrBScdLOqvZfb9vjnB4w_cjYx7jpfillsz6TYl-qg70UJgnSwH7XeKKMtJaHoVen5EYmqtTsFJv0Zm7Kn3XU-PBdJSDXjg-tLqHsRhX3ZxmejufR79gO2Sy_WHZnQFjV2BA3WkyBocbcv-_R-qOWOo3dfZ4j7l9_VjbcTXAjFW0h0ps6RoVxJbr9UYQgNbtZxHHoBywny6AH2ApChsKKGRs3nsEDlqPQ7_kXGYQDfAuxKQm7wCMjiEQZu3eL',
+          desc: 'Ballistic matte nylon outer shell with vermilion storm-zip hardware, cropped architectural hem, and insulated lining.'
+        },
+        'sw-cargo': {
+          id: 'sw-cargo',
+          sku: 'SW-04-003',
+          name: 'Articulated Tech Cargo',
+          price: 310,
+          size: '32',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrDWroyS39Z-mHKl8Qx8xvdHcjAiOJ8kSbRP4YjiEc0aC1RPCy_yW28csTByWpwXEUEIs5G8bhGGlTDNGgTELCYjzxqfg1LFHyuONGOi70RQHGTQA9DM0pNrLdYUBpNd0sBHPgYbDYMbjhxjMbV0JEcf-9k5iRB1gKoGq04wCgM_LjV7cZuU5c8OYn0Xmef2rOcDsf-cxHj-YjThToRPKhbIurBkkB1UUKxa9Cp-11eFbbIcEHhK0zfP9xg',
+          desc: 'Water-repellent cotton-nylon ripstop with six-pocket bellows storage, pleated knee articulation, and concealed ankle toggles.'
+        },
+        'sw-tee': {
+          id: 'sw-tee',
+          sku: 'SW-04-004',
+          name: 'Washed Concrete Tee',
+          price: 115,
+          size: 'M',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrBTJxHF3tmYS_QbM4sfEIzUUTDQi4Noum2zjVt6OU9LAIK8V5NXuaU_o_pLa4C6AmsZ7g17jiW_zgRd6G7nScL2uisZGFs0Ud6srv3x3dCCcn6GiR7RxCbqEKBIv_UH31yL0r1zMgsh5xf-JDOcYa5kR25iWQzFG7B8kndfjXTSrHMHl46D_3g-UzIl4HwESvClNGR2tQHQVtsTC9W_tpXLXd0Mzbg9VoBfL9a7Y602wHXyVXjow-M',
+          desc: '310GSM combed heavyweight jersey with mineral enzyme wash, ribbed mock-neck collar, and high-density archival back print.'
+        }
+      };
+
+      let cart = [
+        { ...PRODUCTS['sw-hoodie'], qty: 1 },
+        { ...PRODUCTS['sw-jacket'], qty: 1 }
+      ];
+
+      // --- CART DRAWER LOGIC ---
+      const cartDrawer = document.getElementById('cart-drawer');
+      const cartItemsContainer = document.getElementById('cart-items-container');
+      const navCartCount = document.getElementById('nav-cart-count');
+      const drawerCountLabel = document.getElementById('drawer-count-label');
+      const cartSubtotal = document.getElementById('cart-subtotal');
+      const checkoutMsg = document.getElementById('checkout-msg');
+
+      function renderCart() {
+        const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+        const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+        navCartCount.textContent = String(totalQty);
+        drawerCountLabel.textContent = '(' + totalQty + ')';
+        cartSubtotal.textContent = '$' + totalPrice.toLocaleString();
+
+        if (cart.length === 0) {
+          cartItemsContainer.innerHTML = '<p class="font-label text-label-md uppercase text-dark-on-surface-variant py-gutter-xl text-center">YOUR ACQUISITION BAG IS EMPTY.</p>';
+          return;
+        }
+
+        cartItemsContainer.innerHTML = cart.map((item, idx) => `
+          <div class="flex gap-gutter-md p-gutter-sm bg-dark-surface-container border border-dark-outline-variant">
+            <img src="${item.img}" alt="${item.name}" class="w-20 h-24 object-cover bg-dark-surface-container-lowest">
+            <div class="flex-1 flex flex-col justify-between">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <p class="font-title text-title-md text-dark-on-surface">${item.name}</p>
+                  <p class="font-label text-label-sm text-dark-on-surface-variant uppercase">SIZE ${item.size} // ${item.sku}</p>
+                </div>
+                <button type="button" data-remove-idx="${idx}" aria-label="Remove ${item.name}" class="text-dark-on-surface-variant hover:text-accent">
+                  <span class="material-symbols-outlined text-title-md">delete</span>
+                </button>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-xs">
+                <div class="flex items-center border border-dark-outline-variant">
+                  <button type="button" data-dec-idx="${idx}" class="px-gutter-sm py-gutter-xs font-label text-label-sm hover:text-accent">-</button>
+                  <span class="px-gutter-sm font-label text-label-sm tabular-nums">${item.qty}</span>
+                  <button type="button" data-inc-idx="${idx}" class="px-gutter-sm py-gutter-xs font-label text-label-sm hover:text-accent">+</button>
+                </div>
+                <span class="font-label text-label-md tabular-nums text-accent">$${(item.price * item.qty).toLocaleString()}</span>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function addToCart(productId, sizeOverride) {
+        const prod = PRODUCTS[productId];
+        if (!prod) return;
+        const size = sizeOverride || prod.size;
+        const existing = cart.find(i => i.id === productId && i.size === size);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({ ...prod, size, qty: 1 });
+        }
+        renderCart();
+        checkoutMsg.classList.add('hidden');
+        cartDrawer.showModal();
+      }
+
+      cartItemsContainer.addEventListener('click', (e) => {
+        const rem = e.target.closest('[data-remove-idx]');
+        const inc = e.target.closest('[data-inc-idx]');
+        const dec = e.target.closest('[data-dec-idx]');
+        if (rem) {
+          cart.splice(Number(rem.dataset.removeIdx), 1);
+          renderCart();
+        } else if (inc) {
+          cart[Number(inc.dataset.incIdx)].qty += 1;
+          renderCart();
+        } else if (dec) {
+          const i = Number(dec.dataset.decIdx);
+          if (cart[i].qty > 1) cart[i].qty -= 1;
+          else cart.splice(i, 1);
+          renderCart();
+        }
+      });
+
+      document.getElementById('open-cart-btn').addEventListener('click', () => {
+        renderCart();
+        cartDrawer.showModal();
+      });
+      document.getElementById('close-cart-btn').addEventListener('click', () => cartDrawer.close());
+      document.getElementById('checkout-btn').addEventListener('click', () => {
+        if (cart.length > 0) checkoutMsg.classList.remove('hidden');
+      });
+
+      // --- MOBILE NAV DRAWER ---
+      const mobileNav = document.getElementById('mobile-nav-drawer');
+      document.getElementById('open-mobile-nav').addEventListener('click', () => mobileNav.showModal());
+      document.getElementById('close-mobile-nav').addEventListener('click', () => mobileNav.close());
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => mobileNav.close());
+      });
+
+      // --- QUICK ADD & QUICK VIEW ---
+      document.querySelectorAll('[data-quick-add]').forEach(btn => {
+        btn.addEventListener('click', () => addToCart(btn.dataset.quickAdd));
+      });
+
+      const qvModal = document.getElementById('quick-view-modal');
+      let activeQvId = 'sw-hoodie';
+      let activeQvSize = 'M';
+
+      document.querySelectorAll('[data-quick-view]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const prod = PRODUCTS[btn.dataset.quickView];
+          if (!prod) return;
+          activeQvId = prod.id;
+          activeQvSize = prod.size;
+          document.getElementById('modal-standard-01-title').textContent = prod.name;
+          document.getElementById('modal-standard-01-desc').textContent = prod.sku;
+          document.getElementById('qv-price').textContent = '$' + prod.price;
+          document.getElementById('qv-description').textContent = prod.desc;
+          document.getElementById('qv-image').src = prod.img;
+          qvModal.showModal();
+        });
+      });
+
+      document.querySelectorAll('.qv-size-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeQvSize = btn.dataset.size;
+          document.querySelectorAll('.qv-size-btn').forEach(b => {
+            b.classList.remove('border-accent', 'bg-accent', 'text-on-accent');
+            b.classList.add('border-light-outline-variant', 'dark:border-dark-outline-variant');
+          });
+          btn.classList.add('border-accent', 'bg-accent', 'text-on-accent');
+        });
+      });
+
+      document.getElementById('close-quick-view').addEventListener('click', () => qvModal.close());
+      document.getElementById('qv-cancel-btn').addEventListener('click', () => qvModal.close());
+      document.getElementById('qv-add-btn').addEventListener('click', () => {
+        qvModal.close();
+        addToCart(activeQvId, activeQvSize);
+      });
+
+      // --- CATEGORY FILTER TABS ---
+      document.querySelectorAll('.filter-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          const filter = tab.dataset.filter;
+          document.querySelectorAll('.filter-tab').forEach(t => {
+            t.classList.remove('border-accent', 'bg-accent', 'text-on-accent');
+            t.classList.add('border-light-outline-variant', 'dark:border-dark-outline-variant', 'bg-light-surface-container', 'dark:bg-dark-surface-container', 'text-light-on-surface', 'dark:text-dark-on-surface');
+          });
+          tab.classList.add('border-accent', 'bg-accent', 'text-on-accent');
+          tab.classList.remove('bg-light-surface-container', 'dark:bg-dark-surface-container', 'text-light-on-surface', 'dark:text-dark-on-surface');
+
+          document.querySelectorAll('.product-card').forEach(card => {
+            if (filter === 'all' || card.dataset.category === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // --- NEWSLETTER FORM ---
+      document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('newsletter-feedback').classList.remove('hidden');
+        document.getElementById('newsletter-email').value = '';
+      });
+
+      renderCart();
+
+      // --- GSAP CINEMATIC PRELOADER, MAGNETIC BUTTONS & SCROLLTRIGGER ---
+      const preloader = document.getElementById('preloader');
+      const skipBtn = document.getElementById('skip-preloader');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function hidePreloader() {
+        if (preloader) preloader.style.display = 'none';
+      }
+
+      if (skipBtn) skipBtn.addEventListener('click', hidePreloader);
+
+      if (typeof gsap !== 'undefined' && !reducedMotion) {
+        gsap.registerPlugin(ScrollTrigger);
+
+        const counter = { val: 0 };
+        const tl = gsap.timeline({
+          onComplete: () => {
+            gsap.to(preloader, {
+              yPercent: -100,
+              duration: 0.65,
+              ease: 'power4.inOut',
+              onComplete: hidePreloader
+            });
+          }
+        });
+
+        tl.to('#preloader-wordmark', { y: 0, duration: 0.55, ease: 'power3.out' })
+          .to('#preloader-bar', { x: 0, duration: 0.75, ease: 'power2.inOut' }, '-=0.25')
+          .to(counter, {
+            val: 100,
+            duration: 0.75,
+            ease: 'power2.inOut',
+            onUpdate: () => {
+              const pct = String(Math.round(counter.val)).padStart(3, '0') + '%';
+              const el = document.getElementById('preloader-percent');
+              if (el) el.textContent = pct;
+            }
+          }, '<');
+
+        // Hero subtle entrance (transform-only so contrast is always 100%)
+        gsap.from('.hero-reveal', {
+          y: 20,
+          duration: 0.65,
+          stagger: 0.08,
+          ease: 'power3.out',
+          delay: 0.8
+        });
+
+        // Product cards scroll reveal
+        gsap.from('.product-card', {
+          scrollTrigger: {
+            trigger: '#product-grid',
+            start: 'top 82%',
+            once: true
+          },
+          y: 32,
+          opacity: 0,
+          duration: 0.6,
+          stagger: 0.08,
+          ease: 'power3.out'
+        });
+
+        // Lookbook parallax depth
+        document.querySelectorAll('.parallax-img').forEach(img => {
+          gsap.to(img, {
+            yPercent: 10,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: img.parentElement,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true
+            }
+          });
+        });
+
+        // Magnetic hover buttons
+        document.querySelectorAll('.magnetic-btn').forEach(btn => {
+          const xTo = gsap.quickTo(btn, 'x', { duration: 0.3, ease: 'power3.out' });
+          const yTo = gsap.quickTo(btn, 'y', { duration: 0.3, ease: 'power3.out' });
+          btn.addEventListener('mousemove', (e) => {
+            const rect = btn.getBoundingClientRect();
+            const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.18;
+            const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.18;
+            xTo(dx);
+            yTo(dy);
+          });
+          btn.addEventListener('mouseleave', () => {
+            xTo(0);
+            yTo(0);
+          });
+        });
+      } else {
+        hidePreloader();
+      }
+    })();
+  </script>
+
+
+</body></html>

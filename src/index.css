@@ -1,0 +1,214 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Rider Accent Tokens */
+  --color-accent: var(--sw-accent, #FF3B00);
+  --color-on-accent: var(--sw-on-accent, #07080A);
+
+  /* Light Palette — Pitlane Chalk & Brushed Aluminum */
+  --color-light-primary: #C42B00;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #FF3B00;
+  --color-light-on-primary-container: #FFFFFF;
+  --color-light-secondary: #1E293B;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #E2E8F0;
+  --color-light-on-secondary-container: #0F172A;
+  --color-light-tertiary: #2563EB;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-background: #F4F5F7;
+  --color-light-on-background: #111317;
+  --color-light-surface: #F4F5F7;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #ECEEF2;
+  --color-light-surface-container: #E3E6EC;
+  --color-light-surface-container-high: #D8DCE4;
+  --color-light-surface-container-highest: #CDD2DC;
+  --color-light-on-surface: #111317;
+  --color-light-on-surface-variant: #475569;
+  --color-light-outline: #64748B;
+  --color-light-outline-variant: #CBD5E1;
+
+  /* Dark Palette — Night Tarmac, Carbon Weave & Titanium Steel */
+  --color-dark-primary: #FF6B3D;
+  --color-dark-on-primary: #07080A;
+  --color-dark-primary-container: #FF3B00;
+  --color-dark-on-primary-container: #07080A;
+  --color-dark-secondary: #CBD5E1;
+  --color-dark-on-secondary: #0B0C0E;
+  --color-dark-secondary-container: #1E222A;
+  --color-dark-on-secondary-container: #E2E8F0;
+  --color-dark-tertiary: #60A5FA;
+  --color-dark-on-tertiary: #07080A;
+  --color-dark-error: #FFB4AB;
+  --color-dark-on-error: #690005;
+  --color-dark-background: #0B0C0E;
+  --color-dark-on-background: #EBEEF2;
+  --color-dark-surface: #0B0C0E;
+  --color-dark-surface-container-lowest: #07080A;
+  --color-dark-surface-container-low: #111317;
+  --color-dark-surface-container: #171A20;
+  --color-dark-surface-container-high: #1E222A;
+  --color-dark-surface-container-highest: #272C36;
+  --color-dark-on-surface: #EBEEF2;
+  --color-dark-on-surface-variant: #A0AAB8;
+  --color-dark-outline: #64748B;
+  --color-dark-outline-variant: #2A303C;
+
+  /* Typography */
+  --font-display: "Sofia Sans Extra Condensed", sans-serif;
+  --font-headline: "Sofia Sans Extra Condensed", sans-serif;
+  --font-title: "Afacad Flux", sans-serif;
+  --font-body: "Afacad Flux", sans-serif;
+  --font-label: "Source Code Pro", monospace;
+
+  /* Spacing & Layout Gutters */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 14px;
+  --spacing-gutter-lg: 20px;
+  --spacing-gutter-xl: 28px;
+  --spacing-section-sm: 36px;
+  --spacing-section-lg: 64px;
+  --spacing-page-margin: 20px;
+
+  /* Sharp Brutalist Radii */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+
+  /* Type Scale — Compact & Crisp */
+  --text-display-xl: 64px;
+  --text-display-xl--line-height: 60px;
+  --text-display-xl--letter-spacing: -1.5px;
+  --text-display-xl--font-weight: 800;
+
+  --text-display-xl-mobile: 32px;
+  --text-display-xl-mobile--line-height: 34px;
+  --text-display-xl-mobile--letter-spacing: -0.5px;
+  --text-display-xl-mobile--font-weight: 800;
+
+  --text-display-lg: 44px;
+  --text-display-lg--line-height: 44px;
+  --text-display-lg--letter-spacing: -1px;
+  --text-display-lg--font-weight: 800;
+
+  --text-display-lg-mobile: 28px;
+  --text-display-lg-mobile--line-height: 30px;
+  --text-display-lg-mobile--letter-spacing: -0.5px;
+  --text-display-lg-mobile--font-weight: 800;
+
+  --text-headline-lg: 30px;
+  --text-headline-lg--line-height: 32px;
+  --text-headline-lg--letter-spacing: -0.4px;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-lg-mobile: 24px;
+  --text-headline-lg-mobile--line-height: 26px;
+  --text-headline-lg-mobile--letter-spacing: -0.25px;
+  --text-headline-lg-mobile--font-weight: 700;
+
+  --text-headline-md: 22px;
+  --text-headline-md--line-height: 26px;
+  --text-headline-md--letter-spacing: 0px;
+  --text-headline-md--font-weight: 700;
+
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 26px;
+  --text-title-lg--letter-spacing: 0px;
+  --text-title-lg--font-weight: 600;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 22px;
+  --text-title-md--letter-spacing: 0.1px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 21px;
+  --text-body-md--letter-spacing: 0.1px;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 13px;
+  --text-label-lg--line-height: 18px;
+  --text-label-lg--letter-spacing: 1.2px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 1px;
+  --text-label-md--font-weight: 500;
+
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.8px;
+  --text-label-sm--font-weight: 500;
+
+  /* Motion Curves & Durations */
+  --transition-duration-state-change: 180ms;
+  --transition-duration-surface-enter: 420ms;
+  --transition-duration-surface-exit: 260ms;
+  --ease-state-change: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+:root {
+  --sw-accent: #FF3B00;
+  --sw-on-accent: #07080A;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll var(--marquee-duration, 24s) linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover,
+.marquee-track[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+/* 3M Reflective Light Sheen on Rider Cards */
+.reflective-sheen {
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(235, 238, 242, 0.22) 48%,
+    rgba(255, 255, 255, 0.08) 52%,
+    transparent 80%
+  );
+  transform: translate3d(-120%, 0, 0);
+  transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .reflective-sheen {
+  transform: translate3d(120%, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+  .reflective-sheen {
+    display: none;
+  }
+}
